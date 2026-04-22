@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulso BSC · Balanced Scorecard · Producción</title>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body { background: #f1f5f9; font-family: 'Inter', sans-serif; }
+    .card { background: white; border-radius: 20px; padding: 1.25rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); border: 1px solid #e2e8f0; }
+    .badge-perspective { padding: 4px 12px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.5px; }
+    .kpi-box { background: #f8fafc; border-radius: 16px; padding: 1rem; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .status-green { background-color: #10b981; }
+    .status-yellow { background-color: #f59e0b; }
+    .status-red { background-color: #ef4444; }
+    .table-row-hover:hover { background-color: #f8fafc; }
+  </style>
+</head>
+<body class="p-5 md:p-7 font-sans antialiased text-gray-700">
+
+  <!-- HEADER -->
+  <div class="flex flex-wrap justify-between items-center mb-5">
+    <div class="flex items-center gap-3">
+      <div class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center"><i class="fas fa-chart-line text-xl"></i></div>
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">Pulso BSC · Balanced Scorecard</h1>
+        <p class="text-gray-500 text-sm">Panel de Control Gerencial · Reunión One-to-One · Abril 2026</p>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-2 sm:mt-0">
+      <span class="bg-white px-4 py-2 rounded-full shadow-sm border text-sm"><i class="far fa-calendar-alt mr-2 text-indigo-500"></i>21 Abr 2026 · 09:30</span>
+      <span class="bg-indigo-50 px-4 py-2 rounded-full text-indigo-700 text-sm font-medium"><i class="fas fa-user-check mr-1"></i>Responsable: Cristian (Producción)</span>
+    </div>
+  </div>
+
+  <!-- VISIÓN GENERAL: 4 PERSPECTIVAS BSC -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-5">
+    <!-- Financiera -->
+    <div class="card border-l-4 border-l-blue-500">
+      <div class="flex items-center gap-2 mb-2"><i class="fas fa-dollar-sign text-blue-500"></i><span class="font-semibold text-gray-800">Financiera</span></div>
+      <div class="space-y-2">
+        <div><span class="text-gray-400 text-xs">Margen Bruto</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">32.5%</span><span class="text-green-600 text-xs"><i class="fas fa-arrow-up"></i> +2.1%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Costo Merma (Mes)</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold text-red-600">$2.1M</span><span class="text-red-500 text-xs"><i class="fas fa-arrow-up"></i> +8%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Cumpl. Presupuesto</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">94%</span><span class="text-green-600 text-xs">→ meta 95%</span></div></div>
+      </div>
+    </div>
+    <!-- Clientes -->
+    <div class="card border-l-4 border-l-amber-500">
+      <div class="flex items-center gap-2 mb-2"><i class="fas fa-users text-amber-500"></i><span class="font-semibold text-gray-800">Clientes</span></div>
+      <div class="space-y-2">
+        <div><span class="text-gray-400 text-xs">Fill Rate</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">88%</span><span class="text-yellow-600 text-xs"><i class="fas fa-minus"></i> meta 90%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Reclamos (Mes)</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">4</span><span class="text-green-600 text-xs"><i class="fas fa-arrow-down"></i> -2</span></div></div>
+        <div><span class="text-gray-400 text-xs">NPS</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">72</span><span class="text-green-600 text-xs">+5 puntos</span></div></div>
+      </div>
+    </div>
+    <!-- Procesos Internos -->
+    <div class="card border-l-4 border-l-emerald-500">
+      <div class="flex items-center gap-2 mb-2"><i class="fas fa-industry text-emerald-500"></i><span class="font-semibold text-gray-800">Procesos Internos</span></div>
+      <div class="space-y-2">
+        <div><span class="text-gray-400 text-xs">OEE</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">68.5%</span><span class="text-yellow-600 text-xs">meta 70%</span></div></div>
+        <div><span class="text-gray-400 text-xs">% Merma s/Prod</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">3.56%</span><span class="text-green-600 text-xs">meta <5%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Lead Time (días)</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">4.2</span><span class="text-green-600 text-xs">meta <5</span></div></div>
+      </div>
+    </div>
+    <!-- Aprendizaje y Crecimiento -->
+    <div class="card border-l-4 border-l-purple-500">
+      <div class="flex items-center gap-2 mb-2"><i class="fas fa-graduation-cap text-purple-500"></i><span class="font-semibold text-gray-800">Aprendizaje</span></div>
+      <div class="space-y-2">
+        <div><span class="text-gray-400 text-xs">Rotación (Anual)</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">12%</span><span class="text-yellow-600 text-xs">meta <10%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Ausentismo</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">3.2%</span><span class="text-green-600 text-xs">meta <4%</span></div></div>
+        <div><span class="text-gray-400 text-xs">Horas Capacitación</span><div class="flex items-baseline justify-between"><span class="text-xl font-bold">24</span><span class="text-gray-400 text-xs">/persona</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAPA ESTRATÉGICO SIMPLIFICADO -->
+  <div class="card mb-5">
+    <h2 class="text-sm font-semibold mb-3 flex items-center"><i class="fas fa-sitemap mr-2 text-indigo-500"></i>Mapa Estratégico · Relación Causa-Efecto</h2>
+    <div class="grid grid-cols-4 gap-2 text-center text-xs">
+      <div class="bg-blue-50 p-3 rounded-xl border border-blue-200"><span class="font-medium text-blue-800">💰 Financiera</span><p class="text-gray-600 mt-1">Aumentar Margen Bruto</p><i class="fas fa-arrow-down text-blue-400 my-1"></i></div>
+      <div class="bg-amber-50 p-3 rounded-xl border border-amber-200"><span class="font-medium text-amber-800">🤝 Clientes</span><p class="text-gray-600 mt-1">Mejorar Fill Rate & Reducir Reclamos</p><i class="fas fa-arrow-down text-amber-400 my-1"></i></div>
+      <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200"><span class="font-medium text-emerald-800">⚙️ Procesos</span><p class="text-gray-600 mt-1">Aumentar OEE & Reducir Mermas</p><i class="fas fa-arrow-down text-emerald-400 my-1"></i></div>
+      <div class="bg-purple-50 p-3 rounded-xl border border-purple-200"><span class="font-medium text-purple-800">🌱 Aprendizaje</span><p class="text-gray-600 mt-1">Capacitación & Reducción Rotación</p></div>
+    </div>
+  </div>
+
+  <!-- KPIs POR RESPONSABLE (VISTA ONE-TO-ONE) -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+    <!-- Columna Izquierda: Cristian (Producción) -->
+    <div class="card">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-base font-semibold flex items-center"><span class="w-8 h-8 bg-indigo-100 text-indigo-700 rounded-lg flex items-center justify-center mr-2"><i class="fas fa-user-hard-hat"></i></span>Cristian · Jefe de Producción</h2>
+        <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-medium">One-to-One 23 Abr</span>
+      </div>
+      <table class="w-full text-sm">
+        <thead class="text-gray-400 text-xs border-b">
+          <tr><th class="py-2 text-left">KPI</th><th class="py-2 text-right">Real</th><th class="py-2 text-right">Meta</th><th class="py-2 text-center">Estado</th><th class="py-2 text-left">Tendencia</th></tr>
+        </thead>
+        <tbody class="divide-y">
+          <tr><td class="py-2">OEE</td><td class="text-right font-medium">68.5%</td><td class="text-right text-gray-400">70%</td><td class="text-center"><span class="status-dot status-yellow"></span>En riesgo</td><td class="text-green-600">↗️ +2%</td></tr>
+          <tr><td class="py-2">% Merma s/Prod</td><td class="text-right font-medium">3.56%</td><td class="text-right text-gray-400"><5%</td><td class="text-center"><span class="status-dot status-green"></span>OK</td><td class="text-green-600">↘️ -0.5%</td></tr>
+          <tr><td class="py-2">% Reproceso</td><td class="text-right font-medium text-red-600">4.2%</td><td class="text-right text-gray-400"><3%</td><td class="text-center"><span class="status-dot status-red"></span>Fuera</td><td class="text-red-500">↗️ +1.2%</td></tr>
+          <tr><td class="py-2">Lead Time</td><td class="text-right font-medium">4.2 d</td><td class="text-right text-gray-400"><5 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td><td class="text-gray-400">→ 0</td></tr>
+          <tr><td class="py-2">Cumpl. Plan Prod</td><td class="text-right font-medium">94%</td><td class="text-right text-gray-400">95%</td><td class="text-center"><span class="status-dot status-yellow"></span>En riesgo</td><td class="text-green-600">↗️ +3%</td></tr>
+          <tr><td class="py-2">Incidentes Seg.</td><td class="text-right font-medium">0</td><td class="text-right text-gray-400">0</td><td class="text-center"><span class="status-dot status-green"></span>OK</td><td class="text-gray-400">→</td></tr>
+        </tbody>
+      </table>
+      <div class="mt-3 p-3 bg-gray-50 rounded-xl text-xs">
+        <p class="font-medium text-gray-700 mb-1"><i class="fas fa-flag mr-1 text-indigo-500"></i>Foco One-to-One:</p>
+        <p class="text-gray-600">OEE bajo meta por paradas no planificadas. Reproceso subió por lotes de Italiana y Anís. Acción con Mantenimiento y Calidad.</p>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Orlando (Mantenimiento) + Yoselin (Calidad) -->
+    <div class="space-y-5">
+      <!-- Orlando -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="text-sm font-semibold flex items-center"><span class="w-7 h-7 bg-amber-100 text-amber-700 rounded-lg flex items-center justify-center mr-2"><i class="fas fa-tools"></i></span>Orlando · Jefe de Mantenimiento</h3>
+          <span class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full text-xs">24 Abr</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="kpi-box"><span class="text-gray-400">Disponibilidad</span><div class="flex justify-between"><span class="font-bold text-base">91%</span><span class="text-green-600">meta 90%</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">% Preventivo</span><div class="flex justify-between"><span class="font-bold text-base">72%</span><span class="text-yellow-600">meta 75%</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">MTBF (hrs)</span><div class="flex justify-between"><span class="font-bold text-base">245</span><span class="text-gray-400">→</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">MTTR (hrs)</span><div class="flex justify-between"><span class="font-bold text-base">2.1</span><span class="text-green-600">↘️</span></div></div>
+        </div>
+      </div>
+      <!-- Yoselin -->
+      <div class="card">
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="text-sm font-semibold flex items-center"><span class="w-7 h-7 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center mr-2"><i class="fas fa-clipboard-check"></i></span>Yoselin · Jefe de Calidad</h3>
+          <span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-xs">22 Abr</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="kpi-box"><span class="text-gray-400">Reclamos (mes)</span><div class="flex justify-between"><span class="font-bold text-base">4</span><span class="text-green-600">meta <5</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">NC Cerradas</span><div class="flex justify-between"><span class="font-bold text-base">85%</span><span class="text-yellow-600">meta 90%</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">Avance FSSC</span><div class="flex justify-between"><span class="font-bold text-base">62%</span><span class="text-gray-400">plan 65%</span></div></div>
+          <div class="kpi-box"><span class="text-gray-400">Trazabilidad</span><div class="flex justify-between"><span class="font-bold text-base">100%</span><span class="text-green-600">✓</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECCIÓN NUEVA: DESGLOSE DE KPIs POR PRODUCTO (CATEGORIZADO POR ÁREA) ==================== -->
+  <div class="card mb-5">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-base font-semibold flex items-center">
+        <i class="fas fa-cubes mr-2 text-indigo-500"></i>Desglose de KPIs por Producto (Categorizado por Área de Producción)
+      </h2>
+      <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">Actualizado: Abril 2026</span>
+    </div>
+    
+    <table class="w-full text-sm">
+      <thead class="text-gray-400 text-xs border-b bg-gray-50">
+        <tr>
+          <th class="py-3 text-left">Área</th>
+          <th class="py-3 text-left">Producto</th>
+          <th class="py-3 text-right">Prod. (kg)</th>
+          <th class="py-3 text-right">% Merma</th>
+          <th class="py-3 text-right">Rendimiento</th>
+          <th class="py-3 text-right">Lead Time</th>
+          <th class="py-3 text-center">Estado</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        <!-- GOMAS -->
+        <tr class="bg-gray-50 font-medium"><td colspan="7" class="py-2 text-indigo-700"><i class="fas fa-industry mr-2"></i>GOMAS</td></tr>
+        <tr class="table-row-hover"><td></td><td>Eucaliptus</td><td class="text-right font-medium">2,845</td><td class="text-right">2.8%</td><td class="text-right">92%</td><td class="text-right">3.2 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Danesa</td><td class="text-right font-medium">1,420</td><td class="text-right">3.5%</td><td class="text-right">88%</td><td class="text-right">4.1 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Italiana</td><td class="text-right font-medium">1,560</td><td class="text-right">5.2%</td><td class="text-right">82%</td><td class="text-right">5.5 d</td><td class="text-center"><span class="status-dot status-yellow"></span>Riesgo</td></tr>
+        <tr class="table-row-hover"><td></td><td>Guagua</td><td class="text-right font-medium">1,180</td><td class="text-right">4.1%</td><td class="text-right">85%</td><td class="text-right">2.8 d</td><td class="text-center"><span class="status-dot status-yellow"></span>Riesgo</td></tr>
+        <tr class="table-row-hover"><td></td><td>Suiza</td><td class="text-right font-medium">890</td><td class="text-right">2.9%</td><td class="text-right">90%</td><td class="text-right">3.0 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Plátano</td><td class="text-right font-medium">750</td><td class="text-right">3.2%</td><td class="text-right">89%</td><td class="text-right">3.5 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        
+        <!-- TURBINAS -->
+        <tr class="bg-gray-50 font-medium"><td colspan="7" class="py-2 text-emerald-700"><i class="fas fa-industry mr-2"></i>TURBINAS</td></tr>
+        <tr class="table-row-hover"><td></td><td>Almendras Confitadas</td><td class="text-right font-medium">2,130</td><td class="text-right">3.8%</td><td class="text-right">91%</td><td class="text-right">2.5 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Maní Confitado</td><td class="text-right font-medium">1,560</td><td class="text-right">4.5%</td><td class="text-right">86%</td><td class="text-right">3.0 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Mostacillas</td><td class="text-right font-medium">1,510</td><td class="text-right">2.1%</td><td class="text-right">95%</td><td class="text-right">2.0 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        
+        <!-- CARAMELOS -->
+        <tr class="bg-gray-50 font-medium"><td colspan="7" class="py-2 text-amber-700"><i class="fas fa-industry mr-2"></i>CARAMELOS</td></tr>
+        <tr class="table-row-hover"><td></td><td>Anís</td><td class="text-right font-medium">1,890</td><td class="text-right">5.8%</td><td class="text-right">80%</td><td class="text-right">4.8 d</td><td class="text-center"><span class="status-dot status-red"></span>Fuera</td></tr>
+        <tr class="table-row-hover"><td></td><td>Gajos L&N</td><td class="text-right font-medium">1,250</td><td class="text-right">4.2%</td><td class="text-right">84%</td><td class="text-right">4.0 d</td><td class="text-center"><span class="status-dot status-yellow"></span>Riesgo</td></tr>
+        <tr class="table-row-hover"><td></td><td>Delicia de Nuez</td><td class="text-right font-medium">680</td><td class="text-right">3.5%</td><td class="text-right">88%</td><td class="text-right">3.5 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        
+        <!-- GRAGEADO -->
+        <tr class="bg-gray-50 font-medium"><td colspan="7" class="py-2 text-purple-700"><i class="fas fa-industry mr-2"></i>GRAGEADO</td></tr>
+        <tr class="table-row-hover"><td></td><td>Cranberries RYC</td><td class="text-right font-medium">1,890</td><td class="text-right">2.5%</td><td class="text-right">94%</td><td class="text-right">3.0 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Café RYC</td><td class="text-right font-medium">980</td><td class="text-right">2.8%</td><td class="text-right">92%</td><td class="text-right">3.2 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        <tr class="table-row-hover"><td></td><td>Pasas al Ron</td><td class="text-right font-medium">580</td><td class="text-right">3.0%</td><td class="text-right">90%</td><td class="text-right">4.0 d</td><td class="text-center"><span class="status-dot status-green"></span>OK</td></tr>
+        
+        <!-- BAÑADOS -->
+        <tr class="bg-gray-50 font-medium"><td colspan="7" class="py-2 text-pink-700"><i class="fas fa-industry mr-2"></i>BAÑADOS</td></tr>
+        <tr class="table-row-hover"><td></td><td>Naranjitas</td><td class="text-right font-medium">620</td><td class="text-right">6.5%</td><td class="text-right">78%</td><td class="text-right">5.0 d</td><td class="text-center"><span class="status-dot status-red"></span>Fuera</td></tr>
+        <tr class="table-row-hover"><td></td><td>Jamoncitos</td><td class="text-right font-medium">380</td><td class="text-right">5.8%</td><td class="text-right">80%</td><td class="text-right">4.5 d</td><td class="text-center"><span class="status-dot status-red"></span>Fuera</td></tr>
+        <tr class="table-row-hover"><td></td><td>Huevo Bañado</td><td class="text-right font-medium">250</td><td class="text-right">4.2%</td><td class="text-right">85%</td><td class="text-right">4.0 d</td><td class="text-center"><span class="status-dot status-yellow"></span>Riesgo</td></tr>
+      </tbody>
+    </table>
+    
+    <div class="mt-4 text-xs text-gray-400 flex items-center justify-between">
+      <span><i class="fas fa-info-circle mr-1"></i>Productos en rojo y amarillo requieren atención. Italiana, Anís, Naranjitas y Jamoncitos tienen % de merma por sobre la meta.</span>
+      <span class="bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Total productos activos: 21</span>
+    </div>
+  </div>
+
+  <!-- GRÁFICOS DE APOYO Y COMPROMISOS -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <!-- Gráfico: Tendencia OEE y Merma -->
+    <div class="card lg:col-span-2">
+      <h3 class="text-sm font-semibold mb-3"><i class="fas fa-chart-line mr-2 text-indigo-500"></i>Tendencia OEE vs % Merma (Últimas 6 semanas)</h3>
+      <div class="h-48">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Compromisos y Acuerdos One-to-One -->
+    <div class="card">
+      <h3 class="text-sm font-semibold mb-3 flex items-center"><i class="fas fa-handshake mr-2 text-blue-500"></i>Compromisos Pendientes</h3>
+      <div class="space-y-2 text-sm">
+        <div class="flex items-start gap-2 p-2 bg-red-50 rounded-lg border border-red-100"><span class="bg-red-200 text-red-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">1</span><div><p class="font-medium">Reducir reproceso en Italiana y Anís</p><p class="text-xs text-gray-500">Responsable: Cristian · Plazo: 25 Abr</p></div></div>
+        <div class="flex items-start gap-2 p-2 bg-amber-50 rounded-lg border border-amber-100"><span class="bg-amber-200 text-amber-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">2</span><div><p class="font-medium">Calibrar balanza Turbinas</p><p class="text-xs text-gray-500">Responsable: Orlando · Plazo: 24 Abr</p></div></div>
+        <div class="flex items-start gap-2 p-2 bg-blue-50 rounded-lg border border-blue-100"><span class="bg-blue-200 text-blue-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">3</span><div><p class="font-medium">Cierre NC cliente "Guagua Naranja"</p><p class="text-xs text-gray-500">Responsable: Yoselin · Plazo: 28 Abr</p></div></div>
+        <div class="flex items-start gap-2 p-2 bg-green-50 rounded-lg border border-green-100"><span class="bg-green-200 text-green-700 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold">4</span><div><p class="font-medium">Revisar plan capacitación operarios</p><p class="text-xs text-gray-500">Responsable: RRHH · Plazo: 30 Abr</p></div></div>
+      </div>
+      <button class="w-full mt-4 bg-indigo-50 text-indigo-700 py-2 rounded-xl text-sm font-medium border border-indigo-200 hover:bg-indigo-100 transition"><i class="fas fa-plus mr-1"></i>Registrar nuevo compromiso</button>
+    </div>
+  </div>
+
+  <!-- FOOTER: ESTRUCTURA DE LA REUNIÓN -->
+  <div class="mt-5 text-xs text-gray-400 flex justify-between items-center border-t pt-4">
+    <div class="flex gap-4">
+      <span><i class="fas fa-clock mr-1"></i>Apertura (5-10 min)</span>
+      <span><i class="fas fa-chart-bar mr-1"></i>Revisión KPIs (15-20 min)</span>
+      <span><i class="fas fa-list mr-1"></i>Agenda/Riesgos (15-20 min)</span>
+      <span><i class="fas fa-check-double mr-1"></i>Cierre/Acuerdos (10 min)</span>
+    </div>
+    <span class="bg-indigo-600 text-white px-3 py-1 rounded-full">Pulso BSC · Datos integrados de producción</span>
+  </div>
+
+  <script>
+    (function() {
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['S11', 'S12', 'S13', 'S14', 'S15', 'S16 (actual)'],
+          datasets: [
+            { label: 'OEE (%)', data: [65, 66, 67.5, 68, 67, 68.5], backgroundColor: '#4f46e5', borderRadius: 6, yAxisID: 'y' },
+            { label: '% Merma', data: [4.2, 4.0, 3.8, 3.9, 3.7, 3.56], type: 'line', borderColor: '#ef4444', backgroundColor: 'transparent', borderWidth: 3, pointBackgroundColor: '#ef4444', pointRadius: 4, tension: 0.2, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: false, min: 50, max: 80, grid: { color: '#e2e8f0' }, title: { display: true, text: 'OEE (%)' } },
+            y1: { position: 'right', beginAtZero: false, min: 2, max: 5, grid: { drawOnChartArea: false }, title: { display: true, text: '% Merma' } }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
